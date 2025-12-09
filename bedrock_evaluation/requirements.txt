@@ -1,0 +1,12 @@
+# AWS Bedrock Evaluation Requirements
+boto3>=1.34.0
+botocore>=1.34.0
+
+# Existing EHRSQL requirements
+pandas>=1.5.3
+func-timeout>=4.3.5
+
+# Optional for notebook
+jupyter>=1.0.0
+matplotlib>=3.7.0
+seaborn>=0.12.0

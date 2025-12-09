@@ -222,6 +222,54 @@ python evaluate.py --db_path ./dataset/ehrsql/mimic_iii/mimic_iii.sqlite --data_
 ```
 
 
+## AWS Bedrock Evaluation
+
+We provide a comprehensive evaluation system for AWS Bedrock models supporting multiple model families (Amazon Nova, Anthropic Claude, Mistral, Meta Llama, and more).
+
+### Quick Start
+
+```bash
+# Install dependencies
+pip install boto3 botocore
+
+# Configure AWS credentials
+aws configure
+
+# List available models
+python -m bedrock_evaluation.evaluate_bedrock --list_models
+
+# Evaluate a model
+python -m bedrock_evaluation.evaluate_bedrock \
+    --model nova-pro \
+    --data_file dataset/ehrsql/mimic_iii/valid.json \
+    --output_file outputs/predictions.json \
+    --limit 100
+
+# Benchmark multiple models
+python -m bedrock_evaluation.benchmark \
+    --models nova-pro claude-3-5-sonnet mistral-large-2 \
+    --data_file dataset/ehrsql/mimic_iii/valid.json \
+    --output_dir outputs/benchmark
+```
+
+### Jupyter Notebook
+
+For interactive evaluation and visualization:
+
+```bash
+jupyter notebook bedrock_benchmark.ipynb
+```
+
+### Documentation
+
+See [bedrock_evaluation/README.md](bedrock_evaluation/README.md) for comprehensive documentation including:
+- Supported models and model families
+- Parameter handling for different model types
+- API usage examples
+- Command-line interface details
+- Dataset setup instructions
+
+
 
 ## Have Questions?
 
